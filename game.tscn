@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bviq3tt7y8aba"]
+
+[ext_resource type="PackedScene" uid="uid://dtvwwcp8xxyc4" path="res://tropa.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://bkofs4271o1r" path="res://building.tscn" id="2_e2o6t"]
+
+[node name="Game" type="Node2D"]
+
+[node name="tropa" parent="." instance=ExtResource("1_80nbo")]
+position = Vector2(118, 58)
+
+[node name="Building" parent="." instance=ExtResource("2_e2o6t")]
+position = Vector2(121, 57)

@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://dtvwwcp8xxyc4"]
+
+[ext_resource type="Script" uid="uid://h3otga44ipvh" path="res://tropa.gd" id="1_srtql"]
+[ext_resource type="Texture2D" uid="uid://btkwatnbtgi0i" path="res://icon.svg" id="2_affr5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_87bdp"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y8rs4"]
+radius = 16.0
+
+[node name="tropa" type="CharacterBody2D"]
+script = ExtResource("1_srtql")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("2_affr5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_87bdp")
+
+[node name="AimArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AimArea"]
+shape = SubResource("CircleShape2D_y8rs4")
+
+[connection signal="body_entered" from="AimArea" to="." method="_on_aim_area_body_entered"]
+[connection signal="body_exited" from="AimArea" to="." method="_on_aim_area_body_exited"]
